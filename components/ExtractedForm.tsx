@@ -1,0 +1,94 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+import { Card } from '@/lib/types'
+
+interface ExtractedFormProps {
+  card: Card | null
+  previewBase64: string | null
+  onAdd: (card: Card) => void
+  onRescan: () => void
+}
+
+const FIELD_LABELS: { key: keyof Card; label: string }[] = [
+  { key: 'company', label: 'Company' },
+  { key: 'name', label: 'Person Name' },
+  { key: 'phone', label: 'Phone' },
+  { key: 'email', label: 'Email' },
+  { key: 'website', label: 'Website' },
+  { key: 'address', label: 'Address' },
+]
+
+const EMPTY_CARD: Card = { company: '', name: '', phone: '', email: '', website: '', address: '' }
+
+export function ExtractedForm({ card, previewBase64, onAdd, onRescan }: ExtractedFormProps) {
+  const [fields, setFields] = useState<Card>(EMPTY_CARD)
+
+  useEffect(() => {
+    if (card) setFields(card)
+  }, [card])
+
+  function handleChange(key: keyof Card, value: string) {
+    setFields(prev => ({ ...prev, [key]: value }))
+  }
+
+  const isVerified = !!(fields.name || fields.company)
+
+  return (
+    <div className="bg-white rounded-xl border border-gray-200 p-4 flex flex-col gap-4">
+      {previewBase64 && (
+        <div className="flex flex-col gap-2">
+          <p className="text-xs text-gray-400 uppercase tracking-wide">Card Preview</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`data:image/jpeg;base64,${previewBase64}`}
+            alt="Business card preview"
+            className="rounded-lg max-h-28 object-contain border border-gray-100"
+          />
+          {isVerified && (
+            <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full w-fit">
+              ✓ AI Verified
+            </span>
+          )}
+        </div>
+      )}
+
+      <div>
+        <p className="text-xs text-gray-400 uppercase tracking-wide mb-2">Extracted Data — edit if needed</p>
+        <div className="flex flex-col gap-2">
+          {FIELD_LABELS.map(({ key, label }) => (
+            <div key={key} className="flex items-center gap-2">
+              <label className="text-xs text-gray-500 w-24 shrink-0">{label}</label>
+              <input
+                type="text"
+                value={fields[key]}
+                onChange={e => handleChange(key, e.target.value)}
+                placeholder={`Enter ${label.toLowerCase()}`}
+                className={`flex-1 text-sm border rounded-lg px-3 py-1.5 outline-none focus:ring-2 focus:ring-purple-400
+                  ${!fields[key] && card ? 'bg-yellow-50 border-yellow-300' : 'border-gray-200'}`}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex gap-2">
+        <button
+          onClick={() => { onAdd(fields); setFields(EMPTY_CARD) }}
+          disabled={!card}
+          className="flex-1 py-2 bg-purple-600 text-white rounded-lg text-sm font-semibold hover:bg-purple-700 disabled:opacity-40"
+        >
+          Add to List →
+        </button>
+        {previewBase64 && (
+          <button
+            onClick={onRescan}
+            className="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50"
+          >
+            Re-scan
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
