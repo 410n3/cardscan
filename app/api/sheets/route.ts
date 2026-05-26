@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
+import { authOptions } from '@/app/api/auth/[...nextauth]/route'
 import { appendCardsToSheet } from '@/lib/sheets'
 
 export async function POST(req: NextRequest) {
-  const session = await getServerSession()
+  const session = await getServerSession(authOptions)
 
   if (!session?.accessToken) {
     return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
@@ -11,7 +12,7 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json().catch(() => null)
 
-  if (!body?.sheetId || !Array.isArray(body.cards)) {
+  if (!body?.sheetId || !Array.isArray(body.cards) || body.cards.length === 0) {
     return NextResponse.json({ error: 'sheetId and cards are required' }, { status: 400 })
   }
 

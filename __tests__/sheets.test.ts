@@ -49,6 +49,6 @@ describe('appendCardsToSheet', () => {
       cards: mockCards,
       accessToken: 'mock-token',
     })
-    expect(result.error).toMatch(/quota exceeded/)
+    expect(result.error).toMatch(/Sheets write failed/)
   })
 })

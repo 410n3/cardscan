@@ -8,6 +8,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'image is required' }, { status: 400 })
   }
 
+  if (typeof body.image !== 'string' || body.image.length > 5_000_000) {
+    return NextResponse.json({ error: 'Image too large or invalid' }, { status: 413 })
+  }
+
   const apiKey = process.env.NIM_API_KEY
   if (!apiKey) {
     return NextResponse.json({ error: 'NIM API key not configured' }, { status: 500 })

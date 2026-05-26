@@ -39,4 +39,20 @@ describe('POST /api/extract', () => {
     const res = await POST(req)
     expect(res.status).toBe(400)
   })
+
+  it('returns 422 when NIM returns an error', async () => {
+    const { extractCardFromImage } = require('@/lib/nim')
+    ;(extractCardFromImage as jest.Mock).mockResolvedValueOnce({ error: 'Not a business card' })
+
+    const req = new NextRequest('http://localhost/api/extract', {
+      method: 'POST',
+      body: JSON.stringify({ image: 'base64data' }),
+      headers: { 'Content-Type': 'application/json' },
+    })
+
+    const res = await POST(req)
+    expect(res.status).toBe(422)
+    const json = await res.json()
+    expect(json.error).toBe('Not a business card')
+  })
 })
