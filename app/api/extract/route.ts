@@ -1,0 +1,23 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { extractCardFromImage } from '@/lib/nim'
+
+export async function POST(req: NextRequest) {
+  const body = await req.json().catch(() => null)
+
+  if (!body?.image) {
+    return NextResponse.json({ error: 'image is required' }, { status: 400 })
+  }
+
+  const apiKey = process.env.NIM_API_KEY
+  if (!apiKey) {
+    return NextResponse.json({ error: 'NIM API key not configured' }, { status: 500 })
+  }
+
+  const result = await extractCardFromImage(body.image, apiKey)
+
+  if (result.error) {
+    return NextResponse.json({ error: result.error }, { status: 422 })
+  }
+
+  return NextResponse.json({ card: result.card })
+}
