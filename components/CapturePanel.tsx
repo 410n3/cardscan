@@ -39,9 +39,13 @@ export function CapturePanel({ onImage, isLoading }: CapturePanelProps) {
   }
 
   async function startCamera() {
-    setCameraActive(true)
-    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
-    if (videoRef.current) videoRef.current.srcObject = stream
+    try {
+      setCameraActive(true)
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+      if (videoRef.current) videoRef.current.srcObject = stream
+    } catch {
+      setCameraActive(false)
+    }
   }
 
   function captureFrame() {

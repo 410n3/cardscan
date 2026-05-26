@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useSession, signOut } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { CapturePanel } from '@/components/CapturePanel'
@@ -18,8 +18,11 @@ export default function ScanPage() {
   const [isExtracting, setIsExtracting] = useState(false)
   const [extractError, setExtractError] = useState<string | null>(null)
 
-  if (status === 'loading') return null
-  if (!session) { router.push('/'); return null }
+  useEffect(() => {
+    if (status !== 'loading' && !session) router.push('/')
+  }, [session, status, router])
+
+  if (status === 'loading' || !session) return null
 
   async function handleImage(base64: string) {
     setPreviewBase64(base64)

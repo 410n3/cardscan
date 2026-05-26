@@ -38,6 +38,7 @@ export function SheetExport({ cards }: SheetExportProps) {
 
   async function addToSheet() {
     setUrlError('')
+    setErrorMsg('')
     const sheetId = parseSheetId(sheetUrl)
     if (!sheetId) {
       setUrlError('Invalid Google Sheets URL')
