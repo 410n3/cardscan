@@ -1,7 +1,7 @@
 import { Card, ExtractResponse } from '@/lib/types'
 
 const NIM_BASE_URL = 'https://integrate.api.nvidia.com/v1'
-const NIM_MODEL = 'microsoft/phi-3.5-vision-instruct'
+const NIM_MODEL = 'meta/llama-3.2-11b-vision-instruct'
 
 const EXTRACTION_PROMPT = `You are a business card data extractor.
 Look at this business card image and extract the following fields as a JSON object with exactly these keys:
