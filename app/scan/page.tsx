@@ -46,7 +46,7 @@ export default function ScanPage() {
         if (scanPhase === 'back') { setScanPhase('front'); setFrontCard(null) }
       } else {
         const scanned = json.card
-        const merged: Card = scanPhase === 'back' && frontCard
+        const rawMerged: Card = scanPhase === 'back' && frontCard
           ? {
               company: frontCard.company || scanned.company,
               name: frontCard.name || scanned.name,
@@ -56,6 +56,10 @@ export default function ScanPage() {
               address: frontCard.address || scanned.address,
             }
           : scanned
+        const merged: Card = {
+          ...rawMerged,
+          phone: rawMerged.phone.startsWith('+') ? `(+)${rawMerged.phone.slice(1)}` : rawMerged.phone,
+        }
         setScanPhase('front')
         setFrontCard(null)
         const allFilled = Object.values(merged).every((v) => String(v).trim() !== '')
