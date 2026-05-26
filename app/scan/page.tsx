@@ -17,6 +17,8 @@ export default function ScanPage() {
   const [previewBase64, setPreviewBase64] = useState<string | null>(null)
   const [isExtracting, setIsExtracting] = useState(false)
   const [extractError, setExtractError] = useState<string | null>(null)
+  const [autoAdd, setAutoAdd] = useState(false)
+  const [flashName, setFlashName] = useState<string | null>(null)
 
   useEffect(() => {
     if (status !== 'loading' && !session) router.push('/')
@@ -40,7 +42,16 @@ export default function ScanPage() {
       if (!res.ok) {
         setExtractError(json.error ?? 'Extraction failed')
       } else {
-        setCurrentCard(json.card)
+        const card = json.card
+        const allFilled = Object.values(card).every((v) => String(v).trim() !== '')
+        if (autoAdd && allFilled) {
+          setCards(prev => [...prev, card])
+          setFlashName(card.name || card.company || 'Card')
+          setTimeout(() => setFlashName(null), 2000)
+          setPreviewBase64(null)
+        } else {
+          setCurrentCard(card)
+        }
       }
     } catch {
       setExtractError('Network error — please try again')
@@ -78,12 +89,33 @@ export default function ScanPage() {
       </nav>
 
       <main className="max-w-5xl mx-auto p-6 flex flex-col gap-6">
+        {flashName && (
+          <div className="bg-green-50 border border-green-200 text-green-700 text-sm rounded-xl px-4 py-3 flex items-center gap-2 animate-pulse">
+            <span className="text-green-500 font-bold">✓</span> <strong>{flashName}</strong> added automatically — ready to scan next card
+          </div>
+        )}
+
         {extractError && (
           <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl px-4 py-3 flex justify-between items-center">
             {extractError}
             <button onClick={() => setExtractError(null)} className="ml-4 text-red-400 hover:text-red-600">✕</button>
           </div>
         )}
+
+        <div className="flex items-center justify-between">
+          <p className="text-xs text-gray-400 uppercase tracking-wide">Scan Mode</p>
+          <button
+            onClick={() => setAutoAdd(prev => !prev)}
+            className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
+              autoAdd
+                ? 'bg-green-500 text-white hover:bg-green-600'
+                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+            }`}
+          >
+            <span className={`w-2 h-2 rounded-full ${autoAdd ? 'bg-white animate-pulse' : 'bg-gray-400'}`} />
+            {autoAdd ? 'Auto Add ON' : 'Auto Add OFF'}
+          </button>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <CapturePanel onImage={handleImage} isLoading={isExtracting} />
