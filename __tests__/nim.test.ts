@@ -48,4 +48,10 @@ describe('extractCardFromImage', () => {
     const result = await extractCardFromImage('base64imagedata', 'test-api-key')
     expect(result.error).toMatch(/not a business card/i)
   })
+
+  it('returns error on network failure', async () => {
+    ;(fetch as jest.Mock).mockRejectedValueOnce(new Error('network down'))
+    const result = await extractCardFromImage('base64imagedata', 'test-api-key')
+    expect(result.error).toMatch(/network error/i)
+  })
 })

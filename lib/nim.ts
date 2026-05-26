@@ -56,6 +56,10 @@ export async function extractCardFromImage(
     return { error: 'Extraction failed — unexpected response format' }
   }
 
+  if (typeof card !== 'object' || card === null || Array.isArray(card)) {
+    return { error: 'Not a business card — try a clearer image' }
+  }
+
   if (!card.name && !card.company) {
     return { error: 'Not a business card — try a clearer image' }
   }

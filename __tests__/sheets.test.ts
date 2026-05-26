@@ -32,4 +32,23 @@ describe('appendCardsToSheet', () => {
     })
     expect(result.success).toBe(true)
   })
+
+  it('returns error when Sheets API throws', async () => {
+    const { google } = require('googleapis')
+    google.sheets.mockReturnValueOnce({
+      spreadsheets: {
+        values: {
+          get: jest.fn().mockResolvedValue({ data: { values: [] } }),
+          append: jest.fn().mockRejectedValueOnce(new Error('quota exceeded')),
+        },
+      },
+    })
+
+    const result = await appendCardsToSheet({
+      sheetId: 'test-sheet-id',
+      cards: mockCards,
+      accessToken: 'mock-token',
+    })
+    expect(result.error).toMatch(/quota exceeded/)
+  })
 })
