@@ -19,6 +19,8 @@ export default function ScanPage() {
   const [extractError, setExtractError] = useState<string | null>(null)
   const [autoAdd, setAutoAdd] = useState(false)
   const [flashName, setFlashName] = useState<string | null>(null)
+  const [scanPhase, setScanPhase] = useState<'front' | 'back'>('front')
+  const [frontCard, setFrontCard] = useState<Card | null>(null)
 
   useEffect(() => {
     if (status !== 'loading' && !session) router.push('/')
@@ -41,16 +43,29 @@ export default function ScanPage() {
       const json = await res.json()
       if (!res.ok) {
         setExtractError(json.error ?? 'Extraction failed')
+        if (scanPhase === 'back') { setScanPhase('front'); setFrontCard(null) }
       } else {
-        const card = json.card
-        const allFilled = Object.values(card).every((v) => String(v).trim() !== '')
+        const scanned = json.card
+        const merged: Card = scanPhase === 'back' && frontCard
+          ? {
+              company: frontCard.company || scanned.company,
+              name: frontCard.name || scanned.name,
+              phone: frontCard.phone || scanned.phone,
+              email: frontCard.email || scanned.email,
+              website: frontCard.website || scanned.website,
+              address: frontCard.address || scanned.address,
+            }
+          : scanned
+        setScanPhase('front')
+        setFrontCard(null)
+        const allFilled = Object.values(merged).every((v) => String(v).trim() !== '')
         if (autoAdd && allFilled) {
-          setCards(prev => [...prev, card])
-          setFlashName(card.name || card.company || 'Card')
+          setCards(prev => [...prev, merged])
+          setFlashName(merged.name || merged.company || 'Card')
           setTimeout(() => setFlashName(null), 2000)
           setPreviewBase64(null)
         } else {
-          setCurrentCard(card)
+          setCurrentCard(merged)
         }
       }
     } catch {
@@ -67,6 +82,16 @@ export default function ScanPage() {
   }
 
   function handleRescan() {
+    setCurrentCard(null)
+    setPreviewBase64(null)
+    setExtractError(null)
+    setScanPhase('front')
+    setFrontCard(null)
+  }
+
+  function handleScanBack() {
+    setFrontCard(currentCard)
+    setScanPhase('back')
     setCurrentCard(null)
     setPreviewBase64(null)
     setExtractError(null)
@@ -118,12 +143,21 @@ export default function ScanPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <CapturePanel onImage={handleImage} isLoading={isExtracting} />
+          <div className="flex flex-col gap-2">
+            {scanPhase === 'back' && (
+              <div className="bg-sky-50 border border-sky-200 text-sky-700 text-sm rounded-xl px-4 py-2 flex items-center gap-2">
+                <span className="text-sky-500 font-bold">↩</span> Now scan or upload the <strong>back</strong> of the card
+              </div>
+            )}
+            <CapturePanel onImage={handleImage} isLoading={isExtracting} />
+          </div>
           <ExtractedForm
             card={currentCard}
             previewBase64={previewBase64}
             onAdd={handleAdd}
             onRescan={handleRescan}
+            onScanBack={handleScanBack}
+            scanPhase={scanPhase}
           />
         </div>
 

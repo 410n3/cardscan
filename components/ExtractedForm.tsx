@@ -8,6 +8,8 @@ interface ExtractedFormProps {
   previewBase64: string | null
   onAdd: (card: Card) => void
   onRescan: () => void
+  onScanBack?: () => void
+  scanPhase?: 'front' | 'back'
 }
 
 const FIELD_LABELS: { key: keyof Card; label: string }[] = [
@@ -21,7 +23,7 @@ const FIELD_LABELS: { key: keyof Card; label: string }[] = [
 
 const EMPTY_CARD: Card = { company: '', name: '', phone: '', email: '', website: '', address: '' }
 
-export function ExtractedForm({ card, previewBase64, onAdd, onRescan }: ExtractedFormProps) {
+export function ExtractedForm({ card, previewBase64, onAdd, onRescan, onScanBack, scanPhase }: ExtractedFormProps) {
   const [fields, setFields] = useState<Card>(EMPTY_CARD)
 
   useEffect(() => {
@@ -72,7 +74,7 @@ export function ExtractedForm({ card, previewBase64, onAdd, onRescan }: Extracte
         </div>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex gap-2 flex-wrap">
         <button
           onClick={() => { onAdd(fields); setFields(EMPTY_CARD) }}
           disabled={!card}
@@ -80,6 +82,14 @@ export function ExtractedForm({ card, previewBase64, onAdd, onRescan }: Extracte
         >
           Add to List →
         </button>
+        {card && scanPhase === 'front' && onScanBack && (
+          <button
+            onClick={onScanBack}
+            className="px-4 py-2 bg-sky-500 text-white rounded-lg text-sm font-semibold hover:bg-sky-600"
+          >
+            Scan Back ↩
+          </button>
+        )}
         {previewBase64 && (
           <button
             onClick={onRescan}
