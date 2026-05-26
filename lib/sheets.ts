@@ -40,6 +40,9 @@ export async function appendCardsToSheet({
     return { success: true }
   } catch (err: unknown) {
     console.error('[sheets] append error:', err)
-    return { error: 'Sheets write failed — check permissions and sheet ID' }
+    const e = err as { code?: number; message?: string; status?: number }
+    const code = e?.code ?? e?.status ?? 'unknown'
+    const msg = e?.message ?? 'unknown error'
+    return { error: `Sheets write failed (${code}): ${msg}` }
   }
 }
