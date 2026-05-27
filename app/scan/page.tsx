@@ -107,17 +107,17 @@ export default function ScanPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <nav className="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between">
-        <span className="font-bold text-gray-900 text-lg">📇 CardScan</span>
-        <div className="flex items-center gap-4 text-sm text-gray-500">
-          <span>{session.user?.email}</span>
-          <button onClick={() => signOut({ callbackUrl: '/' })} className="hover:text-gray-700">
+      <nav className="bg-white border-b border-gray-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <span className="font-bold text-gray-900 text-lg shrink-0">📇 CardScan</span>
+        <div className="flex items-center gap-3 text-sm text-gray-500 min-w-0">
+          <span className="truncate hidden sm:block">{session.user?.email}</span>
+          <button onClick={() => signOut({ callbackUrl: '/' })} className="hover:text-gray-700 shrink-0">
             Sign out
           </button>
         </div>
       </nav>
 
-      <main className="max-w-5xl mx-auto p-6 flex flex-col gap-6">
+      <main className="max-w-5xl mx-auto p-3 sm:p-6 flex flex-col gap-4 sm:gap-6">
         {flashName && (
           <div className="bg-green-50 border border-green-200 text-green-700 text-sm rounded-xl px-4 py-3 flex items-center gap-2 animate-pulse">
             <span className="text-green-500 font-bold">✓</span> <strong>{flashName}</strong> added automatically — ready to scan next card
@@ -131,11 +131,11 @@ export default function ScanPage() {
           </div>
         )}
 
-        <div className="flex items-center justify-between">
-          <p className="text-xs text-gray-400 uppercase tracking-wide">Scan Mode</p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs text-gray-400 uppercase tracking-wide shrink-0">Scan Mode</p>
           <button
             onClick={() => setAutoAdd(prev => !prev)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
+            className={`flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
               autoAdd
                 ? 'bg-green-500 text-white hover:bg-green-600'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -165,8 +165,8 @@ export default function ScanPage() {
           />
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200 p-4 flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-3">
+        <div className="bg-white rounded-xl border border-gray-200 p-3 sm:p-4 flex flex-col gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <h2 className="font-semibold text-gray-800">
               Scanned Cards ({cards.length})
             </h2>

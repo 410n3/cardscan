@@ -60,7 +60,7 @@ export function ExtractedForm({ card, previewBase64, onAdd, onRescan, onScanBack
         <div className="flex flex-col gap-2">
           {FIELD_LABELS.map(({ key, label }) => (
             <div key={key} className="flex items-center gap-2">
-              <label className="text-xs text-gray-500 w-24 shrink-0">{label}</label>
+              <label className="text-xs text-gray-500 w-20 sm:w-24 shrink-0">{label}</label>
               <input
                 type="text"
                 value={fields[key]}
@@ -74,7 +74,7 @@ export function ExtractedForm({ card, previewBase64, onAdd, onRescan, onScanBack
         </div>
       </div>
 
-      <div className="flex gap-2 flex-wrap">
+      <div className="flex flex-col sm:flex-row gap-2">
         <button
           onClick={() => { onAdd(fields); setFields(EMPTY_CARD) }}
           disabled={!card}
@@ -85,7 +85,7 @@ export function ExtractedForm({ card, previewBase64, onAdd, onRescan, onScanBack
         {card && scanPhase === 'front' && onScanBack && (
           <button
             onClick={onScanBack}
-            className="px-4 py-2 bg-sky-500 text-white rounded-lg text-sm font-semibold hover:bg-sky-600"
+            className="py-2 px-4 bg-sky-500 text-white rounded-lg text-sm font-semibold hover:bg-sky-600"
           >
             Scan Back ↩
           </button>
@@ -93,7 +93,7 @@ export function ExtractedForm({ card, previewBase64, onAdd, onRescan, onScanBack
         {previewBase64 && (
           <button
             onClick={onRescan}
-            className="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50"
+            className="py-2 px-4 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50"
           >
             Re-scan
           </button>
