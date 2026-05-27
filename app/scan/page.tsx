@@ -175,6 +175,19 @@ export default function ScanPage() {
           <CardTable cards={cards} onRemove={handleRemove} />
         </div>
       </main>
+
+      <footer className="text-center text-xs text-gray-400 py-6">
+        Built by{' '}
+        <a
+          href="https://www.linkedin.com/in/maneesh-radhakrishnan/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-purple-500 hover:text-purple-700 font-medium"
+        >
+          Maneesh Radhakrishnan
+        </a>
+        {' '}· MIT License
+      </footer>
     </div>
   )
 }

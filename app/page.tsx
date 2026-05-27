@@ -40,6 +40,19 @@ export default function Home() {
       <p className="text-xs text-gray-400">
         We request Sheets access to write your contacts. No data is stored on our servers.
       </p>
+
+      <p className="text-xs text-gray-400 mt-4">
+        Built by{' '}
+        <a
+          href="https://www.linkedin.com/in/maneesh-radhakrishnan/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-purple-500 hover:text-purple-700 font-medium"
+        >
+          Maneesh Radhakrishnan
+        </a>
+        {' '}· MIT License
+      </p>
     </main>
   )
 }
