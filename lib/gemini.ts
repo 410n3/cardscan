@@ -1,7 +1,7 @@
 import { Card, ExtractResponse } from '@/lib/types'
 
 const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta'
-const GEMINI_MODEL = 'gemini-3.8-flash'
+const GEMINI_MODEL = 'gemini-3.1-flash-lite'
 
 const EXTRACTION_PROMPT = `You are a business card data extractor.
 Look at this business card image and extract the following fields as a JSON object with exactly these keys:
