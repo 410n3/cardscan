@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { extractCardFromImage } from '@/lib/nim'
+import { extractCardFromImage } from '@/lib/gemini'
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null)
@@ -12,9 +12,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Image too large or invalid' }, { status: 413 })
   }
 
-  const apiKey = process.env.NIM_API_KEY
+  const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) {
-    return NextResponse.json({ error: 'NIM API key not configured' }, { status: 500 })
+    return NextResponse.json({ error: 'Gemini API key not configured' }, { status: 500 })
   }
 
   const result = await extractCardFromImage(body.image, apiKey)

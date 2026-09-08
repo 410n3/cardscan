@@ -1,7 +1,7 @@
 import { Card, ExtractResponse } from '@/lib/types'
 
-const NIM_BASE_URL = 'https://integrate.api.nvidia.com/v1'
-const NIM_MODEL = 'meta/llama-3.2-11b-vision-instruct'
+const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta'
+const GEMINI_MODEL = 'gemini-3.8-flash'
 
 const EXTRACTION_PROMPT = `You are a business card data extractor.
 Look at this business card image and extract the following fields as a JSON object with exactly these keys:
@@ -15,39 +15,37 @@ export async function extractCardFromImage(
 ): Promise<ExtractResponse> {
   let response: Response
   try {
-    response = await fetch(`${NIM_BASE_URL}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: NIM_MODEL,
-        messages: [
-          {
-            role: 'user',
-            content: [
-              { type: 'text', text: EXTRACTION_PROMPT },
-              {
-                type: 'image_url',
-                image_url: { url: `data:image/jpeg;base64,${base64Image}` },
-              },
-            ],
+    response = await fetch(
+      `${GEMINI_BASE_URL}/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                { text: EXTRACTION_PROMPT },
+                { inline_data: { mime_type: 'image/jpeg', data: base64Image } },
+              ],
+            },
+          ],
+          generationConfig: {
+            maxOutputTokens: 512,
+            responseMimeType: 'application/json',
           },
-        ],
-        max_tokens: 512,
-      }),
-    })
+        }),
+      }
+    )
   } catch {
     return { error: 'Extraction failed — network error' }
   }
 
   if (!response.ok) {
-    return { error: 'Extraction failed — check your NIM API key' }
+    return { error: 'Extraction failed — check your Gemini API key' }
   }
 
   const data = await response.json()
-  const content: string = data.choices?.[0]?.message?.content ?? ''
+  const content: string = data.candidates?.[0]?.content?.parts?.[0]?.text ?? ''
 
   let card: Card
   try {
@@ -72,6 +70,8 @@ export async function extractCardFromImage(
       email: card.email ?? '',
       website: card.website ?? '',
       address: card.address ?? '',
+      leadStatus: 'Cold',
+      importance: 'Medium',
     },
   }
 }

@@ -1,13 +1,13 @@
 # CardScan
 
-Scan business cards with AI and export contacts directly to Google Sheets or CSV. Upload a photo or use your webcam — Nvidia NIM extracts the contact details, you review and confirm, then push to your sheet in one click.
+Scan business cards with AI and export contacts directly to Google Sheets or CSV. Upload a photo or use your webcam — Google Gemini extracts the contact details, you review and confirm, then push to your sheet in one click.
 
 ![CardScan](public/preview.png)
 
 ## Features
 
 - **Upload or webcam** — drag-and-drop a photo or capture live with your camera
-- **AI extraction** — Nvidia NIM vision model pulls Company, Name, Phone, Email, Website, and Address
+- **AI extraction** — Gemini vision model pulls Company, Name, Phone, Email, Website, and Address
 - **Editable fields** — review and correct before saving; missing fields highlighted automatically
 - **Google Sheets** — paste your sheet URL and push all scanned cards in one click
 - **CSV export** — download all cards as a `.csv` file at any time
@@ -20,7 +20,7 @@ Scan business cards with AI and export contacts directly to Google Sheets or CSV
 - [Next.js 14](https://nextjs.org) (App Router)
 - [Tailwind CSS](https://tailwindcss.com)
 - [NextAuth.js](https://next-auth.js.org) — Google OAuth
-- [Nvidia NIM](https://build.nvidia.com) — vision model for card extraction
+- [Google Gemini](https://ai.google.dev) — vision model for card extraction
 - [Google Sheets API v4](https://developers.google.com/sheets/api)
 - [Vercel](https://vercel.com) — deployment
 
@@ -36,10 +36,10 @@ cd cardscan
 npm install
 ```
 
-### 2. Get your Nvidia NIM API key
+### 2. Get your Gemini API key
 
-1. Go to [build.nvidia.com](https://build.nvidia.com) and sign up (free)
-2. Click **Get API Key** on any model page
+1. Go to [aistudio.google.com/apikey](https://aistudio.google.com/apikey) and sign in
+2. Click **Create API Key**
 3. Copy your key
 
 ### 3. Set up Google OAuth + Sheets API
@@ -59,7 +59,7 @@ cp .env.local.example .env.local
 Then fill in the values:
 
 ```env
-NIM_API_KEY=nvapi-xxxxxxxxxxxxxxxxxxxx
+GEMINI_API_KEY=xxxxxxxxxxxxxxxxxxxx
 GOOGLE_CLIENT_ID=xxxxxxxxxxxx.apps.googleusercontent.com
 GOOGLE_CLIENT_SECRET=GOCSPX-xxxxxxxxxxxxxxxxxxxx
 NEXTAUTH_SECRET=           # run: openssl rand -base64 32
@@ -94,7 +94,7 @@ In your Vercel project go to **Settings → Environment Variables** and add:
 
 | Name | Value |
 |---|---|
-| `NIM_API_KEY` | Your Nvidia NIM API key |
+| `GEMINI_API_KEY` | Your Gemini API key |
 | `GOOGLE_CLIENT_ID` | Your Google OAuth client ID |
 | `GOOGLE_CLIENT_SECRET` | Your Google OAuth client secret |
 | `NEXTAUTH_SECRET` | Run `openssl rand -base64 32` to generate |
@@ -104,7 +104,7 @@ Or use the Vercel CLI:
 
 ```bash
 npm i -g vercel
-vercel env add NIM_API_KEY
+vercel env add GEMINI_API_KEY
 vercel env add GOOGLE_CLIENT_ID
 vercel env add GOOGLE_CLIENT_SECRET
 vercel env add NEXTAUTH_SECRET

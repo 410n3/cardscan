@@ -54,6 +54,8 @@ export default function ScanPage() {
               email: frontCard.email || scanned.email,
               website: frontCard.website || scanned.website,
               address: frontCard.address || scanned.address,
+              leadStatus: frontCard.leadStatus,
+              importance: frontCard.importance,
             }
           : scanned
         const merged: Card = {
@@ -103,6 +105,10 @@ export default function ScanPage() {
 
   function handleRemove(index: number) {
     setCards(prev => prev.filter((_, i) => i !== index))
+  }
+
+  function handleUpdate(index: number, patch: Partial<Card>) {
+    setCards(prev => prev.map((c, i) => (i === index ? { ...c, ...patch } : c)))
   }
 
   return (
@@ -172,7 +178,7 @@ export default function ScanPage() {
             </h2>
             <SheetExport cards={cards} />
           </div>
-          <CardTable cards={cards} onRemove={handleRemove} />
+          <CardTable cards={cards} onRemove={handleRemove} onUpdate={handleUpdate} />
         </div>
       </main>
 

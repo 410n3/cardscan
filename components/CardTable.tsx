@@ -1,10 +1,11 @@
 'use client'
 
-import { Card } from '@/lib/types'
+import { Card, LeadStatus, Importance, LEAD_STATUS_OPTIONS, IMPORTANCE_OPTIONS } from '@/lib/types'
 
 interface CardTableProps {
   cards: Card[]
   onRemove: (index: number) => void
+  onUpdate: (index: number, patch: Partial<Card>) => void
 }
 
 const COLUMNS: { key: keyof Card; label: string }[] = [
@@ -16,7 +17,19 @@ const COLUMNS: { key: keyof Card; label: string }[] = [
   { key: 'address', label: 'Address' },
 ]
 
-export function CardTable({ cards, onRemove }: CardTableProps) {
+const LEAD_BADGE: Record<LeadStatus, string> = {
+  Cold: 'bg-blue-50 text-blue-600',
+  Warm: 'bg-amber-50 text-amber-700',
+  Hot: 'bg-red-50 text-red-600',
+}
+
+const IMPORTANCE_BADGE: Record<Importance, string> = {
+  Low: 'bg-gray-100 text-gray-500',
+  Medium: 'bg-amber-50 text-amber-700',
+  High: 'bg-purple-50 text-purple-700',
+}
+
+export function CardTable({ cards, onRemove, onUpdate }: CardTableProps) {
   if (cards.length === 0) {
     return (
       <p className="text-sm text-gray-400 text-center py-6">
@@ -47,6 +60,22 @@ export function CardTable({ cards, onRemove }: CardTableProps) {
             {card.email   && <p className="text-xs text-gray-600">✉ {card.email}</p>}
             {card.website && <p className="text-xs text-gray-600">🌐 {card.website}</p>}
             {card.address && <p className="text-xs text-gray-600">📍 {card.address}</p>}
+            <div className="flex gap-2 pt-1">
+              <select
+                value={card.leadStatus}
+                onChange={e => onUpdate(i, { leadStatus: e.target.value as LeadStatus })}
+                className={`text-xs rounded-full px-2 py-1 border-0 outline-none ${LEAD_BADGE[card.leadStatus]}`}
+              >
+                {LEAD_STATUS_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+              </select>
+              <select
+                value={card.importance}
+                onChange={e => onUpdate(i, { importance: e.target.value as Importance })}
+                className={`text-xs rounded-full px-2 py-1 border-0 outline-none ${IMPORTANCE_BADGE[card.importance]}`}
+              >
+                {IMPORTANCE_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+              </select>
+            </div>
           </div>
         ))}
       </div>
@@ -59,6 +88,8 @@ export function CardTable({ cards, onRemove }: CardTableProps) {
               {COLUMNS.map(c => (
                 <th key={c.key} className="px-3 py-2 text-left">{c.label}</th>
               ))}
+              <th className="px-3 py-2 text-left">Lead</th>
+              <th className="px-3 py-2 text-left">Importance</th>
               <th className="px-3 py-2" />
             </tr>
           </thead>
@@ -70,6 +101,24 @@ export function CardTable({ cards, onRemove }: CardTableProps) {
                     {card[c.key] || <span className="text-gray-300">—</span>}
                   </td>
                 ))}
+                <td className="px-3 py-2">
+                  <select
+                    value={card.leadStatus}
+                    onChange={e => onUpdate(i, { leadStatus: e.target.value as LeadStatus })}
+                    className={`text-xs rounded-full px-2 py-1 border-0 outline-none ${LEAD_BADGE[card.leadStatus]}`}
+                  >
+                    {LEAD_STATUS_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                  </select>
+                </td>
+                <td className="px-3 py-2">
+                  <select
+                    value={card.importance}
+                    onChange={e => onUpdate(i, { importance: e.target.value as Importance })}
+                    className={`text-xs rounded-full px-2 py-1 border-0 outline-none ${IMPORTANCE_BADGE[card.importance]}`}
+                  >
+                    {IMPORTANCE_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                  </select>
+                </td>
                 <td className="px-3 py-2">
                   <button
                     onClick={() => onRemove(i)}

@@ -1,10 +1,10 @@
 import { google } from 'googleapis'
 import { Card, SheetsResponse } from '@/lib/types'
 
-const HEADERS = ['Company', 'Name', 'Phone', 'Email', 'Website', 'Address']
+const HEADERS = ['Company', 'Name', 'Phone', 'Email', 'Website', 'Address', 'Lead Status', 'Importance']
 
 function cardToRow(card: Card): string[] {
-  return [card.company, card.name, card.phone, card.email, card.website, card.address]
+  return [card.company, card.name, card.phone, card.email, card.website, card.address, card.leadStatus, card.importance]
 }
 
 export async function appendCardsToSheet({

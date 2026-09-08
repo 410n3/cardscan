@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Card } from '@/lib/types'
+import { Card, LeadStatus, Importance, LEAD_STATUS_OPTIONS, IMPORTANCE_OPTIONS } from '@/lib/types'
 
 interface ExtractedFormProps {
   card: Card | null
@@ -12,7 +12,9 @@ interface ExtractedFormProps {
   scanPhase?: 'front' | 'back'
 }
 
-const FIELD_LABELS: { key: keyof Card; label: string }[] = [
+type TextField = 'company' | 'name' | 'phone' | 'email' | 'website' | 'address'
+
+const FIELD_LABELS: { key: TextField; label: string }[] = [
   { key: 'company', label: 'Company' },
   { key: 'name', label: 'Person Name' },
   { key: 'phone', label: 'Phone' },
@@ -21,7 +23,10 @@ const FIELD_LABELS: { key: keyof Card; label: string }[] = [
   { key: 'address', label: 'Address' },
 ]
 
-const EMPTY_CARD: Card = { company: '', name: '', phone: '', email: '', website: '', address: '' }
+const EMPTY_CARD: Card = {
+  company: '', name: '', phone: '', email: '', website: '', address: '',
+  leadStatus: 'Cold', importance: 'Medium',
+}
 
 export function ExtractedForm({ card, previewBase64, onAdd, onRescan, onScanBack, scanPhase }: ExtractedFormProps) {
   const [fields, setFields] = useState<Card>(EMPTY_CARD)
@@ -30,6 +35,9 @@ export function ExtractedForm({ card, previewBase64, onAdd, onRescan, onScanBack
     if (card) setFields(card)
   }, [card])
 
+  function handleChange(key: TextField, value: string): void
+  function handleChange(key: 'leadStatus', value: LeadStatus): void
+  function handleChange(key: 'importance', value: Importance): void
   function handleChange(key: keyof Card, value: string) {
     setFields(prev => ({ ...prev, [key]: value }))
   }
@@ -71,6 +79,26 @@ export function ExtractedForm({ card, previewBase64, onAdd, onRescan, onScanBack
               />
             </div>
           ))}
+          <div className="flex items-center gap-2">
+            <label className="text-xs text-gray-500 w-20 sm:w-24 shrink-0">Lead Status</label>
+            <select
+              value={fields.leadStatus}
+              onChange={e => handleChange('leadStatus', e.target.value as LeadStatus)}
+              className="flex-1 text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:ring-2 focus:ring-purple-400"
+            >
+              {LEAD_STATUS_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+            </select>
+          </div>
+          <div className="flex items-center gap-2">
+            <label className="text-xs text-gray-500 w-20 sm:w-24 shrink-0">Importance</label>
+            <select
+              value={fields.importance}
+              onChange={e => handleChange('importance', e.target.value as Importance)}
+              className="flex-1 text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:ring-2 focus:ring-purple-400"
+            >
+              {IMPORTANCE_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+            </select>
+          </div>
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-import { extractCardFromImage } from '@/lib/nim'
+import { extractCardFromImage } from '@/lib/gemini'
 import { Card } from '@/lib/types'
 
 const mockCard: Card = {
@@ -8,6 +8,8 @@ const mockCard: Card = {
   email: 'john@acme.com',
   website: 'acme.com',
   address: '123 Main St',
+  leadStatus: 'Cold',
+  importance: 'Medium',
 }
 
 global.fetch = jest.fn()
@@ -19,7 +21,7 @@ describe('extractCardFromImage', () => {
     ;(fetch as jest.Mock).mockResolvedValueOnce({
       ok: true,
       json: async () => ({
-        choices: [{ message: { content: JSON.stringify(mockCard) } }],
+        candidates: [{ content: { parts: [{ text: JSON.stringify(mockCard) }] } }],
       }),
     })
 
@@ -27,7 +29,7 @@ describe('extractCardFromImage', () => {
     expect(result.card).toEqual(mockCard)
   })
 
-  it('returns error when NIM response is not ok', async () => {
+  it('returns error when Gemini response is not ok', async () => {
     ;(fetch as jest.Mock).mockResolvedValueOnce({
       ok: false,
       json: async () => ({ message: 'Unauthorized' }),
@@ -41,7 +43,7 @@ describe('extractCardFromImage', () => {
     ;(fetch as jest.Mock).mockResolvedValueOnce({
       ok: true,
       json: async () => ({
-        choices: [{ message: { content: '{"random": "object"}' } }],
+        candidates: [{ content: { parts: [{ text: '{"random": "object"}' }] } }],
       }),
     })
 

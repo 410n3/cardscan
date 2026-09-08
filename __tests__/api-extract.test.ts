@@ -1,12 +1,12 @@
 /**
  * @jest-environment node
  */
-process.env.NIM_API_KEY = 'test-key'
+process.env.GEMINI_API_KEY = 'test-key'
 
 import { POST } from '@/app/api/extract/route'
 import { NextRequest } from 'next/server'
 
-jest.mock('@/lib/nim', () => ({
+jest.mock('@/lib/gemini', () => ({
   extractCardFromImage: jest.fn().mockResolvedValue({
     card: {
       company: 'Acme', name: 'John', phone: '555',
@@ -41,7 +41,7 @@ describe('POST /api/extract', () => {
   })
 
   it('returns 422 when NIM returns an error', async () => {
-    const { extractCardFromImage } = require('@/lib/nim')
+    const { extractCardFromImage } = require('@/lib/gemini')
     ;(extractCardFromImage as jest.Mock).mockResolvedValueOnce({ error: 'Not a business card' })
 
     const req = new NextRequest('http://localhost/api/extract', {
