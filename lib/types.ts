@@ -1,7 +1,7 @@
-export type LeadStatus = 'Cold' | 'Warm' | 'Hot'
+export type LeadType = 'End Customer' | 'Distributor' | 'Consultants' | 'System Integrators' | 'Projects' | 'Others'
 export type Importance = 'Low' | 'Medium' | 'High'
 
-export const LEAD_STATUS_OPTIONS: LeadStatus[] = ['Cold', 'Warm', 'Hot']
+export const LEAD_TYPE_OPTIONS: LeadType[] = ['End Customer', 'Distributor', 'Consultants', 'System Integrators', 'Projects', 'Others']
 export const IMPORTANCE_OPTIONS: Importance[] = ['Low', 'Medium', 'High']
 
 export interface Card {
@@ -11,7 +11,7 @@ export interface Card {
   email: string
   website: string
   address: string
-  leadStatus: LeadStatus
+  leadType: LeadType
   importance: Importance
 }
 

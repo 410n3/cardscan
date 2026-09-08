@@ -8,11 +8,11 @@ interface SheetExportProps {
   cards: Card[]
 }
 
-const CSV_HEADERS = ['Company', 'Name', 'Phone', 'Email', 'Website', 'Address', 'Lead Status', 'Importance']
+const CSV_HEADERS = ['Company', 'Name', 'Phone', 'Email', 'Website', 'Address', 'Lead Type', 'Importance']
 
 function cardsToCSV(cards: Card[]): string {
   const rows = cards.map(c =>
-    [c.company, c.name, c.phone, c.email, c.website, c.address, c.leadStatus, c.importance]
+    [c.company, c.name, c.phone, c.email, c.website, c.address, c.leadType, c.importance]
       .map(v => `"${v.replace(/"/g, '""')}"`)
       .join(',')
   )

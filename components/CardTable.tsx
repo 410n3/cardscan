@@ -1,6 +1,6 @@
 'use client'
 
-import { Card, LeadStatus, Importance, LEAD_STATUS_OPTIONS, IMPORTANCE_OPTIONS } from '@/lib/types'
+import { Card, LeadType, Importance, LEAD_TYPE_OPTIONS, IMPORTANCE_OPTIONS } from '@/lib/types'
 
 interface CardTableProps {
   cards: Card[]
@@ -17,10 +17,13 @@ const COLUMNS: { key: keyof Card; label: string }[] = [
   { key: 'address', label: 'Address' },
 ]
 
-const LEAD_BADGE: Record<LeadStatus, string> = {
-  Cold: 'bg-blue-50 text-blue-600',
-  Warm: 'bg-amber-50 text-amber-700',
-  Hot: 'bg-red-50 text-red-600',
+const LEAD_BADGE: Record<LeadType, string> = {
+  'End Customer': 'bg-blue-50 text-blue-600',
+  'Distributor': 'bg-emerald-50 text-emerald-700',
+  'Consultants': 'bg-amber-50 text-amber-700',
+  'System Integrators': 'bg-purple-50 text-purple-700',
+  'Projects': 'bg-sky-50 text-sky-700',
+  'Others': 'bg-gray-100 text-gray-500',
 }
 
 const IMPORTANCE_BADGE: Record<Importance, string> = {
@@ -62,11 +65,11 @@ export function CardTable({ cards, onRemove, onUpdate }: CardTableProps) {
             {card.address && <p className="text-xs text-gray-600">📍 {card.address}</p>}
             <div className="flex gap-2 pt-1">
               <select
-                value={card.leadStatus}
-                onChange={e => onUpdate(i, { leadStatus: e.target.value as LeadStatus })}
-                className={`text-xs rounded-full px-2 py-1 border-0 outline-none ${LEAD_BADGE[card.leadStatus]}`}
+                value={card.leadType}
+                onChange={e => onUpdate(i, { leadType: e.target.value as LeadType })}
+                className={`text-xs rounded-full px-2 py-1 border-0 outline-none ${LEAD_BADGE[card.leadType]}`}
               >
-                {LEAD_STATUS_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                {LEAD_TYPE_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
               </select>
               <select
                 value={card.importance}
@@ -88,7 +91,7 @@ export function CardTable({ cards, onRemove, onUpdate }: CardTableProps) {
               {COLUMNS.map(c => (
                 <th key={c.key} className="px-3 py-2 text-left">{c.label}</th>
               ))}
-              <th className="px-3 py-2 text-left">Lead</th>
+              <th className="px-3 py-2 text-left">Lead Type</th>
               <th className="px-3 py-2 text-left">Importance</th>
               <th className="px-3 py-2" />
             </tr>
@@ -103,11 +106,11 @@ export function CardTable({ cards, onRemove, onUpdate }: CardTableProps) {
                 ))}
                 <td className="px-3 py-2">
                   <select
-                    value={card.leadStatus}
-                    onChange={e => onUpdate(i, { leadStatus: e.target.value as LeadStatus })}
-                    className={`text-xs rounded-full px-2 py-1 border-0 outline-none ${LEAD_BADGE[card.leadStatus]}`}
+                    value={card.leadType}
+                    onChange={e => onUpdate(i, { leadType: e.target.value as LeadType })}
+                    className={`text-xs rounded-full px-2 py-1 border-0 outline-none ${LEAD_BADGE[card.leadType]}`}
                   >
-                    {LEAD_STATUS_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                    {LEAD_TYPE_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
                   </select>
                 </td>
                 <td className="px-3 py-2">

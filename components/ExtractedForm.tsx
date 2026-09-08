@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Card, LeadStatus, Importance, LEAD_STATUS_OPTIONS, IMPORTANCE_OPTIONS } from '@/lib/types'
+import { Card, LeadType, Importance, LEAD_TYPE_OPTIONS, IMPORTANCE_OPTIONS } from '@/lib/types'
 
 interface ExtractedFormProps {
   card: Card | null
@@ -25,7 +25,7 @@ const FIELD_LABELS: { key: TextField; label: string }[] = [
 
 const EMPTY_CARD: Card = {
   company: '', name: '', phone: '', email: '', website: '', address: '',
-  leadStatus: 'Cold', importance: 'Medium',
+  leadType: 'End Customer', importance: 'Medium',
 }
 
 export function ExtractedForm({ card, previewBase64, onAdd, onRescan, onScanBack, scanPhase }: ExtractedFormProps) {
@@ -36,7 +36,7 @@ export function ExtractedForm({ card, previewBase64, onAdd, onRescan, onScanBack
   }, [card])
 
   function handleChange(key: TextField, value: string): void
-  function handleChange(key: 'leadStatus', value: LeadStatus): void
+  function handleChange(key: 'leadType', value: LeadType): void
   function handleChange(key: 'importance', value: Importance): void
   function handleChange(key: keyof Card, value: string) {
     setFields(prev => ({ ...prev, [key]: value }))
@@ -80,13 +80,13 @@ export function ExtractedForm({ card, previewBase64, onAdd, onRescan, onScanBack
             </div>
           ))}
           <div className="flex items-center gap-2">
-            <label className="text-xs text-gray-500 w-20 sm:w-24 shrink-0">Lead Status</label>
+            <label className="text-xs text-gray-500 w-20 sm:w-24 shrink-0">Lead Type</label>
             <select
-              value={fields.leadStatus}
-              onChange={e => handleChange('leadStatus', e.target.value as LeadStatus)}
+              value={fields.leadType}
+              onChange={e => handleChange('leadType', e.target.value as LeadType)}
               className="flex-1 text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:ring-2 focus:ring-purple-400"
             >
-              {LEAD_STATUS_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+              {LEAD_TYPE_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
             </select>
           </div>
           <div className="flex items-center gap-2">

@@ -8,7 +8,7 @@ const mockCard: Card = {
   email: 'john@acme.com',
   website: 'acme.com',
   address: '123 Main St',
-  leadStatus: 'Cold',
+  leadType: 'End Customer',
   importance: 'Medium',
 }
 
@@ -33,6 +33,7 @@ describe('extractCardFromImage', () => {
     ;(fetch as jest.Mock).mockResolvedValueOnce({
       ok: false,
       json: async () => ({ message: 'Unauthorized' }),
+      text: async () => '{"message": "Unauthorized"}',
     })
 
     const result = await extractCardFromImage('base64imagedata', 'bad-key')

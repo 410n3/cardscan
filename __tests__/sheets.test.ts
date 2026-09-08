@@ -2,7 +2,7 @@ import { appendCardsToSheet } from '@/lib/sheets'
 import { Card } from '@/lib/types'
 
 const mockCards: Card[] = [
-  { company: 'Acme', name: 'John', phone: '555', email: 'j@a.com', website: 'a.com', address: 'NY', leadStatus: 'Cold', importance: 'Medium' },
+  { company: 'Acme', name: 'John', phone: '555', email: 'j@a.com', website: 'a.com', address: 'NY', leadType: 'End Customer', importance: 'Medium' },
 ]
 
 jest.mock('googleapis', () => ({

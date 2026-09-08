@@ -54,7 +54,7 @@ export default function ScanPage() {
               email: frontCard.email || scanned.email,
               website: frontCard.website || scanned.website,
               address: frontCard.address || scanned.address,
-              leadStatus: frontCard.leadStatus,
+              leadType: frontCard.leadType,
               importance: frontCard.importance,
             }
           : scanned

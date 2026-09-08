@@ -72,7 +72,7 @@ export async function extractCardFromImage(
       email: card.email ?? '',
       website: card.website ?? '',
       address: card.address ?? '',
-      leadStatus: 'Cold',
+      leadType: 'End Customer',
       importance: 'Medium',
     },
   }
