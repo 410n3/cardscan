@@ -41,6 +41,8 @@ export async function extractCardFromImage(
   }
 
   if (!response.ok) {
+    const body = await response.text().catch(() => '')
+    console.error('[gemini] extract error:', response.status, body)
     return { error: 'Extraction failed — check your Gemini API key' }
   }
 
