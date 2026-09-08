@@ -63,7 +63,7 @@ export function CardTable({ cards, onRemove, onUpdate }: CardTableProps) {
             {card.email   && <p className="text-xs text-gray-600">✉ {card.email}</p>}
             {card.website && <p className="text-xs text-gray-600">🌐 {card.website}</p>}
             {card.address && <p className="text-xs text-gray-600">📍 {card.address}</p>}
-            <div className="flex gap-2 pt-1">
+            <div className="flex flex-wrap gap-2 pt-1">
               <select
                 value={card.leadType}
                 onChange={e => onUpdate(i, { leadType: e.target.value as LeadType })}
@@ -71,6 +71,15 @@ export function CardTable({ cards, onRemove, onUpdate }: CardTableProps) {
               >
                 {LEAD_TYPE_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
               </select>
+              {card.leadType === 'Others' && (
+                <input
+                  type="text"
+                  value={card.leadTypeOther ?? ''}
+                  onChange={e => onUpdate(i, { leadTypeOther: e.target.value })}
+                  placeholder="Type lead type"
+                  className="text-xs text-black border border-gray-200 rounded-full px-2 py-1 outline-none focus:ring-2 focus:ring-purple-400"
+                />
+              )}
               <select
                 value={card.importance}
                 onChange={e => onUpdate(i, { importance: e.target.value as Importance })}
@@ -105,13 +114,24 @@ export function CardTable({ cards, onRemove, onUpdate }: CardTableProps) {
                   </td>
                 ))}
                 <td className="px-3 py-2">
-                  <select
-                    value={card.leadType}
-                    onChange={e => onUpdate(i, { leadType: e.target.value as LeadType })}
-                    className={`text-xs rounded-full px-2 py-1 border-0 outline-none ${LEAD_BADGE[card.leadType]}`}
-                  >
-                    {LEAD_TYPE_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
-                  </select>
+                  <div className="flex flex-col gap-1">
+                    <select
+                      value={card.leadType}
+                      onChange={e => onUpdate(i, { leadType: e.target.value as LeadType })}
+                      className={`text-xs rounded-full px-2 py-1 border-0 outline-none ${LEAD_BADGE[card.leadType]}`}
+                    >
+                      {LEAD_TYPE_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                    </select>
+                    {card.leadType === 'Others' && (
+                      <input
+                        type="text"
+                        value={card.leadTypeOther ?? ''}
+                        onChange={e => onUpdate(i, { leadTypeOther: e.target.value })}
+                        placeholder="Type lead type"
+                        className="text-xs text-black border border-gray-200 rounded-lg px-2 py-1 outline-none focus:ring-2 focus:ring-purple-400"
+                      />
+                    )}
+                  </div>
                 </td>
                 <td className="px-3 py-2">
                   <select

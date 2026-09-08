@@ -12,7 +12,13 @@ export interface Card {
   website: string
   address: string
   leadType: LeadType
+  leadTypeOther?: string
   importance: Importance
+}
+
+/** Resolves the lead type for display/export — the manual text when "Others" was typed in, else the picked option. */
+export function leadTypeLabel(card: Pick<Card, 'leadType' | 'leadTypeOther'>): string {
+  return card.leadType === 'Others' && card.leadTypeOther?.trim() ? card.leadTypeOther : card.leadType
 }
 
 export interface ExtractResponse {

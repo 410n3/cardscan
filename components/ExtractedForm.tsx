@@ -37,6 +37,7 @@ export function ExtractedForm({ card, previewBase64, onAdd, onRescan, onScanBack
 
   function handleChange(key: TextField, value: string): void
   function handleChange(key: 'leadType', value: LeadType): void
+  function handleChange(key: 'leadTypeOther', value: string): void
   function handleChange(key: 'importance', value: Importance): void
   function handleChange(key: keyof Card, value: string) {
     setFields(prev => ({ ...prev, [key]: value }))
@@ -89,6 +90,18 @@ export function ExtractedForm({ card, previewBase64, onAdd, onRescan, onScanBack
               {LEAD_TYPE_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
             </select>
           </div>
+          {fields.leadType === 'Others' && (
+            <div className="flex items-center gap-2">
+              <label className="text-xs text-gray-500 w-20 sm:w-24 shrink-0">Specify</label>
+              <input
+                type="text"
+                value={fields.leadTypeOther ?? ''}
+                onChange={e => handleChange('leadTypeOther', e.target.value)}
+                placeholder="Type the lead type"
+                className="flex-1 text-sm text-black border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:ring-2 focus:ring-purple-400"
+              />
+            </div>
+          )}
           <div className="flex items-center gap-2">
             <label className="text-xs text-gray-500 w-20 sm:w-24 shrink-0">Importance</label>
             <select

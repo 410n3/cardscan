@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Card } from '@/lib/types'
+import { Card, leadTypeLabel } from '@/lib/types'
 import { parseSheetId } from '@/lib/parse-sheet-url'
 
 interface SheetExportProps {
@@ -12,7 +12,7 @@ const CSV_HEADERS = ['Company', 'Name', 'Phone', 'Email', 'Website', 'Address', 
 
 function cardsToCSV(cards: Card[]): string {
   const rows = cards.map(c =>
-    [c.company, c.name, c.phone, c.email, c.website, c.address, c.leadType, c.importance]
+    [c.company, c.name, c.phone, c.email, c.website, c.address, leadTypeLabel(c), c.importance]
       .map(v => `"${v.replace(/"/g, '""')}"`)
       .join(',')
   )
